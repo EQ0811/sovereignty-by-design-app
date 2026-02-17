@@ -5,424 +5,162 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sovereignty by Design</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
             color: #ffffff;
             overflow: hidden;
         }
-
         #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 10000;
-            animation: fadeOut 2.5s ease-in-out forwards;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 10000; animation: fadeOut 2.5s ease-in-out forwards;
         }
-
-        @keyframes fadeOut {
-            0%, 70% { opacity: 1; }
-            100% { opacity: 0; visibility: hidden; }
-        }
-
-        .splash-logo {
-          width: 800px;
-          height: auto;
-          margin-bottom: 50px;
-          animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
-
-        .splash-title {
-          font-size: 64px;
-          font-family: 'Brush Script MT', cursive;
-          color: #d4af37;
-        }
-
-        .container {
-            display: flex;
-            height: 100vh;
-            opacity: 0;
-            animation: fadeIn 1s ease-in-out 2.5s forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
+        @keyframes fadeOut { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+        .splash-logo { width: 800px; height: auto; margin-bottom: 50px; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+        .splash-title { font-size: 64px; font-family: 'Brush Script MT', cursive; color: #d4af37; }
+        .container { display: flex; height: 100vh; opacity: 0; animation: fadeIn 1s ease-in-out 2.5s forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         .header {
-         position: fixed;
-         top: 0;
-         left: 0;
-         right: 0;
-         height: 70px;
-         background: rgba(26, 26, 26, 0.95);
-         backdrop-filter: blur(10px);
-         border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-         display: flex;
-         align-items: center;
-         justify-content: center;
-         padding: 0 30px;
-         z-index: 1000;
-       }
-        .header-logo {
-         position: absolute;
-         left: 30px;
-         height: 50px;
-         width: auto;
-       }
-       .header-title {
-        font-size: 28px;
-        font-family: 'Brush Script MT', cursive;
-        color: #d4af37;
-       }
-
+            position: fixed; top: 0; left: 0; right: 0; height: 70px;
+            background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex; align-items: center; justify-content: center; padding: 0 30px; z-index: 1000;
+        }
+        .header-logo { position: absolute; left: 30px; height: 50px; width: auto; }
+        .header-title { font-size: 28px; font-family: 'Brush Script MT', cursive; color: #d4af37; }
         .sidebar {
-            width: 280px;
+            width: 144px;
             background: rgba(30, 30, 30, 0.95);
             border-right: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 90px 20px 20px 20px;
-            overflow-y: auto;
-            flex-shrink: 0;
+            padding: 90px 12px 12px 12px;
+            overflow-y: auto; flex-shrink: 0;
         }
-
-        .account-section {
-            margin-bottom: 25px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-        }
-
-        .account-section h3 {
-            font-size: 14px;
-            color: #d4af37;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
+        .account-section { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .account-section h3 { font-size: 12px; color: #d4af37; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
         .setup-key-btn, .create-account-btn, .new-space-btn {
-            width: 100%;
-            padding: 8px;
+            width: 100%; padding: 6px;
             background: linear-gradient(135deg, #d4af37 0%, #c5a028 100%);
-            color: #000;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 8px;
-            transition: all 0.3s ease;
+            color: #000; border: none; border-radius: 6px; font-weight: 600;
+            cursor: pointer; margin-bottom: 6px; font-size: 12px; transition: all 0.3s ease;
         }
-
         .setup-key-btn:hover, .create-account-btn:hover, .new-space-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px); box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
         }
-
         .usage-box {
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
+            border-radius: 4px; padding: 3px 8px; margin-bottom: 6px;
         }
-
-        .usage-label {
-            font-size: 12px;
-            color: #999;
-            margin-bottom: 5px;
+        .usage-label { font-size: 10px; color: #999; margin-bottom: 2px; }
+        .usage-value { font-size: 14px; color: #d4af37; font-weight: 600; }
+        .creative-spaces-section { margin-top: 15px; }
+        .creative-spaces-section h3 { font-size: 12px; color: #d4af37; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .conversation-list { margin-top: 10px; }
+        .conversation-item {
+            padding: 5px 7px; margin-bottom: 3px; cursor: pointer;
+            transition: all 0.3s ease; word-wrap: break-word;
+            font-size: 12px; color: #ccc; border-radius: 4px;
         }
-
-        .usage-value {
-            font-size: 18px;
-            color: #d4af37;
-            font-weight: 600;
+        .conversation-item:hover { background: rgba(212, 175, 55, 0.1); color: #d4af37; }
+        .conversation-item.active { background: rgba(212, 175, 55, 0.15); color: #d4af37; font-weight: 600; }
+       .main-content { flex: 1; display: flex; flex-direction: column; padding-top: 70px; }
+        .right-sidebar {
+            width: 96px; flex-shrink: 0;
+            background: rgba(30, 30, 30, 0.95);
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+            padding-top: 90px;
+            display: flex; flex-direction: column; align-items: center;
         }
-
-        .creative-spaces-section {
-            margin-top: 25px;
+       .chat-area { flex: 1; overflow-y: auto; padding: 30px; background: #ffffff; position: relative; }
+        .chat-area.drag-over { background: #fff9e6; border: 2px dashed #d4af37; }
+        .link-preview {
+            display: inline-block; margin-top: 6px; padding: 4px 10px;
+            background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 4px; font-size: 12px; color: #d4af37; word-break: break-all;
         }
-
-        .creative-spaces-section h3 {
-            font-size: 14px;
-            color: #d4af37;
-            margin-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .conversation-list {
-            margin-top: 15px;
-        }
-
-       .conversation-item {
-        padding: 6px 8px;
-        margin-bottom: 4px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        word-wrap: break-word;
-        font-size: 13px;
-        color: #ccc;
-        border-radius: 4px;
-       }
-       .conversation-item:hover {
-        background: rgba(212, 175, 55, 0.1);
-        color: #d4af37;
-       }
-       .conversation-item.active {
-        background: rgba(212, 175, 55, 0.15);
-        color: #d4af37;
-        font-weight: 600;
-}
-
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            padding-top: 70px;
-        }
-
-         .chat-area {
-          flex: 1;
-          overflow-y: auto;
-          padding: 30px;
-          background: #ffffff;
-       }
-        .message {
-         margin-bottom: 20px;
-         max-width: 800px;
-         white-space: pre-wrap;
-         word-wrap: break-word;
-       }
-        .message.user {
-         margin-left: auto;
-       }
-        .message-header {
-         font-size: 12px;
-         color: #666;
-         margin-bottom: 8px;
-         font-style: italic;
-       }
+        .message { margin-bottom: 20px; max-width: 900px; white-space: pre-wrap; word-wrap: break-word; }
+        .message.user { margin-left: auto; }
+        .message-header { font-size: 12px; color: #666; margin-bottom: 8px; font-style: italic; }
         .message-content {
-         background: transparent;
-         padding: 15px 20px;
-         border-radius: 12px;
-         border-left: 3px solid #d4af37;
-         line-height: 1.6;
-         color: #000;
-       }
-        .message.user .message-content {
-         background: #fff9e6;
-         border-left: 3px solid #d4af37;
-         color: #000;
-       }
-        .upload-area {
-            margin-bottom: 15px;
-            padding: 20px;
-            border: 2px dashed rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            background: transparent; padding: 15px 20px; border-radius: 12px;
+            border-left: 3px solid #d4af37; line-height: 1.6; color: #000;
         }
-
-        .upload-area:hover {
-            border-color: rgba(212, 175, 55, 0.6);
-            background: rgba(212, 175, 55, 0.05);
+        .message.user .message-content { background: #fff9e6; border-left: 3px solid #d4af37; color: #000; }
+        .input-section {
+            padding: 10px 16px 12px 16px;
+            background: rgba(26, 26, 26, 0.97);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
         }
-
-        .upload-area.drag-over {
-            border-color: #d4af37;
-            background: rgba(212, 175, 55, 0.1);
+        .right-controls { display: flex; flex-direction: column; gap: 4px; }
+        .upload-bar {
+            display: flex; align-items: center; justify-content: center;
+            width: 96px; height: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 4px; cursor: pointer; transition: all 0.3s ease;
+           font-size: 12px; color: #ffd700; background: rgba(212, 175, 55, 0.2); font-weight: 700;
         }
-
-        .input-container {
-            display: flex;
-            gap: 10px;
-            align-items: flex-end;
-        }
-
+        .upload-bar:hover { background: rgba(212, 175, 55, 0.2); color: #ffd700; border-color: #d4af37; }
+        .upload-bar.drag-over { background: rgba(212, 175, 55, 0.25); border-color: #ffd700; }
+        .btn-row { display: flex; gap: 8px; }
+        .input-container { display: flex; gap: 8px; align-items: flex-end; }
         .message-input {
-            flex: 1;
-            background: rgba(45, 45, 45, 0.8);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            padding: 15px;
-            color: #fff;
-            font-size: 15px;
-            resize: none;
-            min-height: 60px;
-            max-height: 200px;
-            font-family: inherit;
+            flex: 1; background: rgba(45, 45, 45, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px;
+            padding: 14px; color: #fff; font-size: 15px; resize: none;
+            min-height: 80px; max-height: 220px; font-family: inherit;
         }
-
-        .message-input:focus {
-            outline: none;
-            border-color: #d4af37;
-        }
-
+        .message-input { border: 2px solid #d4af37 !important; }
+        .message-input:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 8px rgba(212, 175, 55, 0.4); }
         .mic-btn {
-            width: 60px;
-            height: 60px;
-            background: rgba(45, 45, 45, 0.8);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            color: #d4af37;
-            cursor: pointer;
-            font-size: 24px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 44px; height: 44px; background: rgba(45, 45, 45, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.7); border-radius: 8px;
+            color: #ffd700; cursor: pointer; font-size: 22px; text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+            transition: all 0.3s ease; display: flex; align-items: center; justify-content: center;
         }
-
-        .mic-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
-        }
-
-        .mic-btn.recording {
-            background: #dc2626;
-            border-color: #dc2626;
-            animation: recordingPulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes recordingPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.6; }
-        }
-
+        .mic-btn:hover { background: rgba(212, 175, 55, 0.2); }
+        .mic-btn.recording { background: #dc2626; border-color: #dc2626; animation: recordingPulse 1.5s ease-in-out infinite; }
+        @keyframes recordingPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
         .send-btn {
-            width: 60px;
-            height: 60px;
+            width: 40px; height: 40px;
             background: linear-gradient(135deg, #d4af37 0%, #c5a028 100%);
-            border: none;
-            border-radius: 8px;
-            color: #000;
-            cursor: pointer;
-            font-size: 24px;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border: none; border-radius: 8px; color: #000; cursor: pointer;
+            font-size: 20px; font-weight: 900; transition: all 0.3s ease; box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            display: flex; align-items: center; justify-content: center;
         }
-
-        .send-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
-        }
-
+        .send-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4); }
         .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center;
         }
-
-        .modal.active {
-            display: flex;
-        }
-
+        .modal.active { display: flex; }
         .modal-content {
-            background: #2d2d2d;
-            padding: 40px;
-            border-radius: 12px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            max-width: 500px;
-            width: 90%;
+            background: #2d2d2d; padding: 40px; border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3); max-width: 500px; width: 90%;
         }
-
-        .modal-title {
-            font-size: 24px;
-            color: #d4af37;
-            margin-bottom: 20px;
-        }
-
+        .modal-title { font-size: 24px; color: #d4af37; margin-bottom: 20px; }
         .modal-input {
-            width: 100%;
-            padding: 15px;
-            background: rgba(45, 45, 45, 0.8);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-radius: 8px;
-            color: #fff;
-            font-size: 15px;
-            margin-bottom: 20px;
+            width: 100%; padding: 15px; background: rgba(45, 45, 45, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 8px;
+            color: #fff; font-size: 15px; margin-bottom: 20px;
         }
-
-        .modal-input:focus {
-            outline: none;
-            border-color: #d4af37;
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: flex-end;
-        }
-
-        .modal-btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .modal-btn-primary {
-            background: linear-gradient(135deg, #d4af37 0%, #c5a028 100%);
-            color: #000;
-        }
-
-        .modal-btn-secondary {
-            background: rgba(45, 45, 45, 0.8);
-            color: #fff;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-        }
-
-        .modal-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #d4af37;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(45, 45, 45, 0.5);
-        }
+        .modal-input:focus { outline: none; border-color: #d4af37; }
+        .modal-buttons { display: flex; gap: 10px; justify-content: flex-end; }
+        .modal-btn { padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .modal-btn-primary { background: linear-gradient(135deg, #d4af37 0%, #c5a028 100%); color: #000; }
+        .modal-btn-secondary { background: rgba(45, 45, 45, 0.8); color: #fff; border: 1px solid rgba(212, 175, 55, 0.3); }
+        .modal-btn:hover { transform: translateY(-2px); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: rgba(45, 45, 45, 0.5); }
     </style>
 </head>
 <body>
     <div id="splash-screen">
-       <img src="sovereignty_logo.png" alt="Sovereignty Logo" class="splash-logo">
+        <img src="sovereignty_logo.png" alt="Sovereignty Logo" class="splash-logo">
         <div class="splash-title">Sovereignty by Design</div>
     </div>
 
@@ -437,17 +175,20 @@
                 <h3>Account</h3>
                 <button class="setup-key-btn" id="setup-key-btn">Setup API Key</button>
                 <button class="create-account-btn" id="create-account-btn">Create Account</button>
+                <button class="setup-key-btn" id="upgrade-btn" style="display:none; background:linear-gradient(135deg,#ffd700 0%,#d4af37 100%); margin-top:4px;">⚡ Upgrade</button>
             </div>
-
             <div class="usage-box">
                 <div class="usage-label">Tier</div>
                 <div class="usage-value" id="tier-display">-</div>
             </div>
             <div class="usage-box">
-                <div class="usage-label">Messages</div>
+               <div class="usage-label">Messages Today</div>
+            </div>
+            <div class="usage-box" id="trial-box">
+                <div class="usage-label">Trial Days Left</div>
+                <div class="usage-value" id="trial-display">-</div>
                 <div class="usage-value" id="messages-display">-</div>
             </div>
-
             <div class="creative-spaces-section">
                 <h3>Creative Spaces</h3>
                 <button class="new-space-btn" id="new-space-btn">+ New Creative Space</button>
@@ -462,22 +203,70 @@
                     <div class="message-content">Welcome. This system serves embodied sovereignty through capacity recognition, domain awareness, and origin-point invitation. Create an account or setup your API key to begin.</div>
                 </div>
             </div>
-
             <div class="input-section">
-                <div class="upload-area" id="upload-area">
-                    <input type="file" id="file-input" accept=".pdf,.docx,.txt" style="display: none;">
-                    📄 Drop document here or click to upload (.pdf, .docx, .txt)
-                </div>
                 <div class="input-container">
                     <textarea class="message-input" id="message-input" placeholder="Type your message..."></textarea>
-                    <button class="mic-btn" id="mic-btn">🎤</button>
-                    <button class="send-btn" id="send-btn">➤</button>
+                    <div class="right-controls">
+                        <div class="upload-bar" id="upload-area">
+                            <input type="file" id="file-input" accept=".pdf,.docx,.txt" style="display: none;">
+                            📎 Attach
+                        </div>
+                        <div class="btn-row">
+                            <button class="mic-btn" id="mic-btn">🎤</button>
+                            <button class="send-btn" id="send-btn">➤</button>
+                        </div>
+                    </div>
                 </div>
+            </div>
+        </div>
+        <div class="right-sidebar" id="right-sidebar">
+        </div>
+    </div>
+
+    <div class="modal" id="upgrade-modal">
+        <div class="modal-content">
+            <div class="modal-title">Commitment Agreement</div>
+            <p style="color:#ccc; margin-bottom:20px; line-height:1.6;">Join the Sovereignty by Design Commitment Agreement — $30/month, month-to-month. No hard lock-in. Your access activates upon payment and reactivates each time you pay.</p>
+            <div style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.3); border-radius:8px; padding:15px; margin-bottom:20px;">
+                <div style="color:#ffd700; font-weight:700; margin-bottom:10px;">Send $30 to any of the following:</div>
+                <div style="color:#fff; margin-bottom:6px;">Zelle: <span id="zelle-handle" style="color:#ffd700;"></span></div>
+                <div style="color:#fff; margin-bottom:6px;">Cash App: <span id="cashapp-handle" style="color:#ffd700;"></span></div>
+                <div style="color:#fff;">Venmo: <span id="venmo-handle" style="color:#ffd700;"></span></div>
+            </div>
+            <input type="text" class="modal-input" id="transaction-id-input" placeholder="Enter your transaction ID or confirmation number">
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" id="upgrade-cancel">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="upgrade-submit">I've Made My Payment</button>
+            </div>
+        </div>
+    </div>
+        <div class="modal-content">
+<div class="modal" id="trial-expired-modal">
+        <div class="modal-content">
+            <div class="modal-title">Your Trial Has Ended</div>
+            <p style="color:#ccc; margin-bottom:20px; line-height:1.6;">Your 7-day trial period has ended. To continue your sovereignty journey, activate your Commitment Agreement for $30/month. No hard lock-in. Reactivates the moment your payment is received.</p>
+            <div style="background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.3); border-radius:8px; padding:15px; margin-bottom:20px;">
+                <div style="color:#ffd700; font-weight:700; margin-bottom:10px;">Send $30 to any of the following:</div>
+                <div style="color:#fff; margin-bottom:6px;">Zelle: <span id="zelle-handle-expired" style="color:#ffd700;"></span></div>
+                <div style="color:#fff; margin-bottom:6px;">Cash App: <span id="cashapp-handle-expired" style="color:#ffd700;"></span></div>
+                <div style="color:#fff;">Venmo: <span id="venmo-handle-expired" style="color:#ffd700;"></span></div>
+            </div>
+            <input type="text" class="modal-input" id="transaction-id-expired-input" placeholder="Enter your transaction ID or confirmation number">
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-primary" id="expired-submit">Activate My Agreement</button>
+            </div>
+        </div>
+    </div>
+            <div class="modal-title">Setup API Key</div>
+            <input type="text" class="modal-input" id="api-key-input" placeholder="Enter your API key">
+            <div class="modal-buttons">
+                <button class="modal-btn modal-btn-secondary" onclick="document.getElementById('api-key-modal').style.display='none'">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="api-key-save">Save</button>
             </div>
         </div>
     </div>
 
-    <div class="modal" id="api-key-modal">
+<div class="modal" id="api-key-modal">
         <div class="modal-content">
             <div class="modal-title">Setup API Key</div>
             <input type="text" class="modal-input" id="api-key-input" placeholder="Enter your API key">
@@ -487,7 +276,6 @@
             </div>
         </div>
     </div>
-
     <div class="modal" id="account-modal">
         <div class="modal-content">
             <div class="modal-title">Create Account</div>
@@ -508,7 +296,9 @@
                 <button class="modal-btn modal-btn-primary" id="space-name-save">Create</button>
             </div>
         </div>
-    </div><script>
+    </div>
+
+    <script>
         const API_BASE = 'http://127.0.0.1:8000';
         let currentApiKey = localStorage.getItem('sovereignty_api_key') || '';
         let currentConversation = [];
@@ -529,25 +319,44 @@
         const createAccountBtn = document.getElementById('create-account-btn');
         const newSpaceBtn = document.getElementById('new-space-btn');
         const conversationList = document.getElementById('conversation-list');
-
         const apiKeyModal = document.getElementById('api-key-modal');
         const accountModal = document.getElementById('account-modal');
         const nameSpaceModal = document.getElementById('name-space-modal');
 
-        if (currentApiKey) {
-            loadUsage();
-        }
+        if (currentApiKey) loadUsage();
         renderConversationList();
 
-        setupKeyBtn.addEventListener('click', () => {
-            apiKeyModal.classList.add('active');
+        const upgradeBtn = document.getElementById('upgrade-btn');
+        if (upgradeBtn) upgradeBtn.addEventListener('click', () => {
+            document.getElementById('upgrade-modal').classList.add('active');
+        });
+        const upgradeCancelBtn = document.getElementById('upgrade-cancel');
+        if (upgradeCancelBtn) upgradeCancelBtn.addEventListener('click', () => {
+            document.getElementById('upgrade-modal').classList.remove('active');
+        });
+        document.getElementById('upgrade-submit').addEventListener('click', async () => {
+            const transactionId = document.getElementById('transaction-id-input').value.trim();
+            if (!transactionId) return;
+            try {
+                const response = await fetch(`${API_BASE}/api/upgrade`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentApiKey}` },
+                    body: JSON.stringify({ transaction_id: transactionId })
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    document.getElementById('upgrade-modal').classList.remove('active');
+                    addMessage('assistant', 'Payment received. Your Commitment Agreement is now active. Welcome to full sovereignty.');
+                    loadUsage();
+                } else { addMessage('assistant', `Error: ${data.detail}`); }
+            } catch (error) { addMessage('assistant', 'Connection error. Please try again.'); }
+        });
+
+       setupKeyBtn.addEventListener('click', () => {
+            document.getElementById('api-key-modal').classList.add('active');
             document.getElementById('api-key-input').value = currentApiKey;
         });
-
-        document.getElementById('api-key-cancel').addEventListener('click', () => {
-            apiKeyModal.classList.remove('active');
-        });
-
+        document.getElementById('api-key-cancel').addEventListener('click', () => { document.getElementById('api-key-modal').classList.remove('active'); });
         document.getElementById('api-key-save').addEventListener('click', () => {
             const key = document.getElementById('api-key-input').value.trim();
             if (key) {
@@ -559,39 +368,26 @@
             }
         });
 
-        createAccountBtn.addEventListener('click', () => {
-            accountModal.classList.add('active');
-        });
-
-        document.getElementById('account-cancel').addEventListener('click', () => {
-            accountModal.classList.remove('active');
-        });
-
+        createAccountBtn.addEventListener('click', () => accountModal.classList.add('active'));
+        document.getElementById('account-cancel').addEventListener('click', () => accountModal.classList.remove('active'));
         document.getElementById('account-create').addEventListener('click', async () => {
             const email = document.getElementById('email-input').value.trim();
             if (!email) return;
-
             try {
                 const response = await fetch(`${API_BASE}/api/signup`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email })
                 });
-
                 const data = await response.json();
-
                 if (response.ok) {
                     currentApiKey = data.api_key;
                     localStorage.setItem('sovereignty_api_key', currentApiKey);
                     accountModal.classList.remove('active');
-                    addMessage('assistant', `Account created! Your API key has been saved. ${data.message}`);
+                    addMessage('assistant', `Account created! Your API key is: ${currentApiKey} — It has been saved automatically. ${data.message}`);
+                    document.getElementById('api-key-modal').style.display = 'none';
                     loadUsage();
-                } else {
-                    addMessage('assistant', `Error: ${data.detail}`);
-                }
-            } catch (error) {
-                addMessage('assistant', 'Connection error. Please try again.');
-            }
+                } else { addMessage('assistant', `Error: ${data.detail}`); }
+            } catch (error) { addMessage('assistant', 'Connection error. Please try again.'); }
         });
 
         newSpaceBtn.addEventListener('click', () => {
@@ -599,270 +395,164 @@
             document.getElementById('space-name-input').value = '';
             document.getElementById('space-name-input').focus();
         });
-
-        document.getElementById('space-name-cancel').addEventListener('click', () => {
-            nameSpaceModal.classList.remove('active');
-        });
-
+        document.getElementById('space-name-cancel').addEventListener('click', () => nameSpaceModal.classList.remove('active'));
         document.getElementById('space-name-save').addEventListener('click', () => {
             const spaceName = document.getElementById('space-name-input').value.trim();
             if (!spaceName) return;
-
-            if (currentConversation.length > 0 && currentConversationId) {
-                saveCurrentConversation();
-            }
-
+            if (currentConversation.length > 0 && currentConversationId) saveCurrentConversation();
             currentConversationId = Date.now().toString();
             currentConversation = [];
             currentConversation.spaceName = spaceName;
             currentConversation.id = currentConversationId;
             currentConversation.createdAt = new Date().toISOString();
-
             chatArea.innerHTML = '';
             addMessage('assistant', `Creative space "${spaceName}" opened. Begin your sovereignty journey.`);
-
             saveCurrentConversation();
             renderConversationList();
-
             nameSpaceModal.classList.remove('active');
         });
-
         document.getElementById('space-name-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                document.getElementById('space-name-save').click();
-            }
+            if (e.key === 'Enter') document.getElementById('space-name-save').click();
         });
 
         sendBtn.addEventListener('click', sendMessage);
         messageInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-            }
+            if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
         });
 
         async function sendMessage() {
             const message = messageInput.value.trim();
             if (!message || !currentApiKey) return;
-
             addMessage('user', message);
             messageInput.value = '';
-
             try {
                 const response = await fetch(`${API_BASE}/api/chat`, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${currentApiKey}`
-                    },
-                   body: JSON.stringify({ 
-    message,
-    conversation_history: currentConversation.filter(m => typeof m === 'object' && m.sender)
-})
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentApiKey}` },
+                    body: JSON.stringify({ message, conversation_history: currentConversation.filter(m => typeof m === 'object' && m.sender) })
                 });
-
                 const data = await response.json();
-
-                if (response.ok) {
-                    addMessage('assistant', data.response);
-                    loadUsage();
-                } else {
-                    addMessage('assistant', `Error: ${data.detail}`);
-                }
-            } catch (error) {
-                addMessage('assistant', 'Connection error. Please try again.');
-            }
+                if (response.ok) { addMessage('assistant', data.response); loadUsage(); }
+                else { addMessage('assistant', `Error: ${data.detail}`); }
+            } catch (error) { addMessage('assistant', 'Connection error. Please try again.'); }
         }
 
-        micBtn.addEventListener('click', toggleRecording);
-
-        function toggleRecording() {
-            if (!isRecording) {
-                startRecording();
-            } else {
-                stopRecording();
-            }
-        }
+        micBtn.addEventListener('click', () => { if (!isRecording) startRecording(); else stopRecording(); });
 
         function startRecording() {
-            if (!('webkitSpeechRecognition' in window)) {
-                addMessage('assistant', 'Voice recognition not supported in this browser.');
-                return;
-            }
-
+            if (!('webkitSpeechRecognition' in window)) { addMessage('assistant', 'Voice recognition not supported in this browser.'); return; }
             recognition = new webkitSpeechRecognition();
-            recognition.continuous = true;
-            recognition.interimResults = true;
-            recognition.lang = 'en-US';
-
+            recognition.continuous = true; recognition.interimResults = true; recognition.lang = 'en-US';
             let finalTranscript = '';
-
+           let recordingTimer = null;
             recognition.onstart = () => {
-                isRecording = true;
-                recordingStartTime = Date.now();
-                micBtn.classList.add('recording');
-                
-                setTimeout(() => {
-                    if (isRecording) {
-                        stopRecording();
-                        addMessage('assistant', 'Recording stopped: 15 minute limit reached.');
-                    }
+                isRecording = true; micBtn.classList.add('recording');
+            };
+            recognition.onspeechstart = () => {
+                if (recordingTimer) clearTimeout(recordingTimer);
+                recordingTimer = setTimeout(() => {
+                    if (isRecording) { stopRecording(); addMessage('assistant', 'Recording stopped: 15 minute limit reached.'); }
                 }, MAX_RECORDING_TIME);
             };
-
+            recognition.onspeechend = () => {
+                if (recordingTimer) { clearTimeout(recordingTimer); recordingTimer = null; }
+            };
             recognition.onresult = (event) => {
                 let interimTranscript = '';
-
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const transcript = event.results[i][0].transcript;
-                    if (event.results[i].isFinal) {
-                        finalTranscript += transcript + ' ';
-                    } else {
-                        interimTranscript += transcript;
-                    }
+                    if (event.results[i].isFinal) finalTranscript += transcript + ' ';
+                    else interimTranscript += transcript;
                 }
-
                 messageInput.value = finalTranscript + interimTranscript;
             };
-
-            recognition.onerror = (event) => {
-                console.error('Speech recognition error:', event.error);
-                stopRecording();
-            };
-
-            recognition.onend = () => {
-                if (isRecording) {
-                    recognition.start();
-                }
-            };
-
+            recognition.onerror = (event) => { console.error('Speech recognition error:', event.error); stopRecording(); };
+            recognition.onend = () => { if (isRecording) recognition.start(); };
             recognition.start();
         }
 
         function stopRecording() {
-            if (recognition) {
-                isRecording = false;
-                recognition.stop();
-                micBtn.classList.remove('recording');
-            }
+            if (recognition) { isRecording = false; recognition.stop(); micBtn.classList.remove('recording'); }
         }
 
         uploadArea.addEventListener('click', () => fileInput.click());
-        fileInput.addEventListener('change', handleFileSelect);
-
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.classList.add('drag-over');
-        });
-
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.classList.remove('drag-over');
-        });
-
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length > 0) handleFile(e.target.files[0]); });
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('drag-over'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
         uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('drag-over');
-            if (e.dataTransfer.files.length > 0) {
-                handleFile(e.dataTransfer.files[0]);
-            }
+            e.preventDefault(); uploadArea.classList.remove('drag-over');
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
         });
-
-        function handleFileSelect(e) {
-            if (e.target.files.length > 0) {
-                handleFile(e.target.files[0]);
-            }
-        }
 
         async function handleFile(file) {
-            if (!currentApiKey) {
-                addMessage('assistant', 'Please setup your API key first.');
-                return;
-            }
-
+            if (!currentApiKey) { addMessage('assistant', 'Please setup your API key first.'); return; }
             addMessage('user', `Uploading: ${file.name}`);
-
             const formData = new FormData();
             formData.append('file', file);
-
             try {
                 const response = await fetch(`${API_BASE}/api/upload`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${currentApiKey}`
-                    },
-                    body: formData
+                    method: 'POST', headers: { 'Authorization': `Bearer ${currentApiKey}` }, body: formData
                 });
-
                 const data = await response.json();
-
                 if (response.ok) {
-                    const preview = data.text_content.length > 1000 
-                        ? data.text_content.substring(0, 1000) + '...' 
-                        : data.text_content;
-                    
-                    addMessage('assistant', 
-                        `Document Uploaded: ${data.filename}\n` +
-                        `Words: ${data.word_count}\n` +
-                        `${data.pages ? `Pages: ${data.pages}\n` : ''}\n` +
-                        `Preview:\n${preview}`
-                    );
+                    const preview = data.text_content.length > 1000 ? data.text_content.substring(0, 1000) + '...' : data.text_content;
+                    addMessage('assistant', `Document Uploaded: ${data.filename}\nWords: ${data.word_count}\n${data.pages ? `Pages: ${data.pages}\n` : ''}\nPreview:\n${preview}`);
                     loadUsage();
-                } else {
-                    addMessage('assistant', `Error: ${data.detail}`);
-                }
-            } catch (error) {
-                addMessage('assistant', 'Upload error. Please try again.');
-            }
-
+                } else { addMessage('assistant', `Error: ${data.detail}`); }
+            } catch (error) { addMessage('assistant', 'Upload error. Please try again.'); }
             fileInput.value = '';
         }
 
         async function loadUsage() {
             if (!currentApiKey) return;
-
             try {
-                const response = await fetch(`${API_BASE}/api/usage`, {
-                    headers: { 'Authorization': `Bearer ${currentApiKey}` }
-                });
-
+                const response = await fetch(`${API_BASE}/api/usage`, { headers: { 'Authorization': `Bearer ${currentApiKey}` } });
                 const data = await response.json();
-
                 if (response.ok) {
                     document.getElementById('tier-display').textContent = data.tier.toUpperCase();
                     document.getElementById('messages-display').textContent = data.messages_remaining;
+                    const trialBox = document.getElementById('trial-box');
+                    const trialDisplay = document.getElementById('trial-display');
+                if (data.tier === 'expired') {
+                        document.getElementById('trial-expired-modal').classList.add('active');
+                    }
+                    if (data.tier === 'trial') {
+                        trialBox.style.display = 'block';
+                        trialDisplay.textContent = (data.days_remaining !== undefined ? data.days_remaining : data.days_until_expiry) + ' days';
+                        document.getElementById('upgrade-btn').style.display = 'block';
+                        if (data.days_remaining <= 2) {
+                            trialBox.style.borderColor = '#dc2626';
+                            trialDisplay.style.color = '#dc2626';
+                            document.getElementById('upgrade-btn').style.background = 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)';
+                            document.getElementById('upgrade-btn').textContent = '⚡ Upgrade Now — Trial Ending';
+                        }
+                    } else {
+                        trialBox.style.display = 'none';
+                        document.getElementById('upgrade-btn').style.display = 'none';
+                    }
                 }
-            } catch (error) {
-                console.error('Error loading usage:', error);
-            }
+            } catch (error) { console.error('Error loading usage:', error); }
         }
-
         function addMessage(sender, content) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${sender}`;
-
             const headerDiv = document.createElement('div');
             headerDiv.className = 'message-header';
             headerDiv.textContent = sender === 'user' ? 'YOU' : 'SOVEREIGNTY BY DESIGN';
-
             const contentDiv = document.createElement('div');
             contentDiv.className = 'message-content';
             contentDiv.textContent = content;
-
             messageDiv.appendChild(headerDiv);
             messageDiv.appendChild(contentDiv);
             chatArea.appendChild(messageDiv);
             chatArea.scrollTop = chatArea.scrollHeight;
-
             currentConversation.push({ sender, content, timestamp: new Date().toISOString() });
+            if (currentConversationId) saveCurrentConversation();
+        }
 
-            if (currentConversationId) {
-                saveCurrentConversation();
-            }
-        }function saveCurrentConversation() {
+        function saveCurrentConversation() {
             if (!currentConversationId) return;
-
             const existingIndex = savedConversations.findIndex(c => c.id === currentConversationId);
-            
             const conversationData = {
                 id: currentConversationId,
                 spaceName: currentConversation.spaceName || 'Untitled Space',
@@ -870,70 +560,136 @@
                 createdAt: currentConversation.createdAt || new Date().toISOString(),
                 updatedAt: new Date().toISOString()
             };
-
-            if (existingIndex >= 0) {
-                savedConversations[existingIndex] = conversationData;
-            } else {
-                savedConversations.unshift(conversationData);
-            }
-
-            if (savedConversations.length > 20) {
-                savedConversations = savedConversations.slice(0, 20);
-            }
-
+            if (existingIndex >= 0) savedConversations[existingIndex] = conversationData;
+            else savedConversations.unshift(conversationData);
+            if (savedConversations.length > 20) savedConversations = savedConversations.slice(0, 20);
             localStorage.setItem('sovereignty_conversations', JSON.stringify(savedConversations));
             renderConversationList();
         }
 
         function loadConversation(id) {
-            if (currentConversationId && currentConversation.length > 0) {
-                saveCurrentConversation();
-            }
-
+            if (currentConversationId && currentConversation.length > 0) saveCurrentConversation();
             const conversation = savedConversations.find(c => c.id === id);
             if (!conversation) return;
-
             currentConversationId = id;
             currentConversation = conversation.messages || [];
             currentConversation.spaceName = conversation.spaceName;
             currentConversation.id = conversation.id;
             currentConversation.createdAt = conversation.createdAt;
-
             chatArea.innerHTML = '';
-            conversation.messages.forEach(msg => {
-                addMessageWithoutSaving(msg.sender, msg.content);
-            });
-
+            conversation.messages.forEach(msg => addMessageWithoutSaving(msg.sender, msg.content));
             renderConversationList();
         }
 
         function addMessageWithoutSaving(sender, content) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${sender}`;
-
             const headerDiv = document.createElement('div');
             headerDiv.className = 'message-header';
             headerDiv.textContent = sender === 'user' ? 'YOU' : 'SOVEREIGNTY BY DESIGN';
-
             const contentDiv = document.createElement('div');
             contentDiv.className = 'message-content';
             contentDiv.textContent = content;
-
             messageDiv.appendChild(headerDiv);
             messageDiv.appendChild(contentDiv);
             chatArea.appendChild(messageDiv);
             chatArea.scrollTop = chatArea.scrollHeight;
         }
 
+        // DRAG AND DROP ONTO CHAT AREA
+        chatArea.addEventListener('dragover', (e) => { e.preventDefault(); chatArea.classList.add('drag-over'); });
+        chatArea.addEventListener('dragleave', () => chatArea.classList.remove('drag-over'));
+        chatArea.addEventListener('drop', (e) => {
+            e.preventDefault(); chatArea.classList.remove('drag-over');
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+        });
+
+        // CTRL+V PASTE IMAGE INTO CHAT
+        document.addEventListener('paste', (e) => {
+            const items = e.clipboardData.items;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf('image') !== -1) {
+                    const file = items[i].getAsFile();
+                    if (file) { handleFile(file); break; }
+                }
+            }
+        });
+
+        // LINK DETECTION ON SEND
+        function extractLinks(text) {
+            const urlRegex = /(https?:\/\/[^\s]+)/g;
+            return text.match(urlRegex) || [];
+        }
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message || !currentApiKey) return;
+            const links = extractLinks(message);
+            if (links.length > 0) {
+                addMessage('user', message);
+                messageInput.value = '';
+                try {
+                    const response = await fetch(`${API_BASE}/api/chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentApiKey}` },
+                        body: JSON.stringify({
+                            message: message + `\n\n[User shared this link for you to access and use in your response: ${links[0]}]`,
+                            conversation_history: currentConversation.filter(m => typeof m === 'object' && m.sender)
+                        })
+                    });
+                    const data = await response.json();
+                    if (response.ok) { addMessage('assistant', data.response); loadUsage(); }
+                    else { addMessage('assistant', `Error: ${data.detail}`); }
+                } catch (error) { addMessage('assistant', 'Connection error. Please try again.'); }
+            } else {
+                const message = messageInput.value.trim();
+                if (!message || !currentApiKey) return;
+                addMessage('user', message);
+                messageInput.value = '';
+                try {
+                    const response = await fetch(`${API_BASE}/api/chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentApiKey}` },
+                        body: JSON.stringify({ message, conversation_history: currentConversation.filter(m => typeof m === 'object' && m.sender) })
+                    });
+                    const data = await response.json();
+                    if (response.ok) { addMessage('assistant', data.response); loadUsage(); }
+                    else { addMessage('assistant', `Error: ${data.detail}`); }
+                } catch (error) { addMessage('assistant', 'Connection error. Please try again.'); }
+            }
+        }
+// ADMIN BOT HOOK — document collection and payment flagging
+        async function adminBotHook(action, payload) {
+            try {
+                await fetch(`${API_BASE}/api/admin/hook`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${currentApiKey}` },
+                    body: JSON.stringify({ action, payload, timestamp: new Date().toISOString() })
+                });
+            } catch (error) { console.error('Admin hook error:', error); }
+        }
+
+        // DOCUMENT COLLECTION — fire hook on every upload
+        const originalHandleFile = handleFile;
+        async function handleFile(file) {
+            await originalHandleFile(file);
+            adminBotHook('document_uploaded', { filename: file.name, type: file.type, size: file.size });
+        }
+
+        // PAYMENT FLAG — fire hook on every upgrade submission
+        document.getElementById('upgrade-submit').addEventListener('click', async () => {
+            const transactionId = document.getElementById('transaction-id-input').value.trim();
+            if (transactionId) {
+                adminBotHook('payment_submitted', { transaction_id: transactionId, amount: 30, currency: 'USD' });
+            }
+        });
+
         function renderConversationList() {
             conversationList.innerHTML = '';
-            
             savedConversations.forEach(conversation => {
                 const item = document.createElement('div');
                 item.className = 'conversation-item';
-                if (conversation.id === currentConversationId) {
-                    item.classList.add('active');
-                }
+                if (conversation.id === currentConversationId) item.classList.add('active');
                 item.textContent = conversation.spaceName || 'Untitled Space';
                 item.addEventListener('click', () => loadConversation(conversation.id));
                 conversationList.appendChild(item);

@@ -453,6 +453,21 @@ def analyze_document(
         log_usage(user.id, 0, db, error=str(e))
         raise HTTPException(status_code=500, detail=f"Analysis error: {str(e)}")
 
+class UpgradeRequest(BaseModel):
+    transaction_id: str
+
+@app.post("/api/upgrade")
+def user_upgrade(
+    request: UpgradeRequest,
+    user: User = Depends(verify_api_key),
+    db: Session = Depends(get_db)
+):
+    user.tier = "paid"
+    user.current_cycle_start_date = datetime.utcnow()
+    user.current_cycle_end_date = datetime.utcnow() + timedelta(days=30)
+    user.updated_at = datetime.utcnow()
+    db.commit()
+    return {"success": True, "message": "Commitment Agreement activated.", "transaction_id": request.transaction_id}
 @app.get("/api/usage", response_model=UsageResponse)
 def get_usage(user: User = Depends(verify_api_key), db: Session = Depends(get_db)):
     response_data = {"tier": user.tier, "status": user.status}
@@ -467,7 +482,20 @@ def get_usage(user: User = Depends(verify_api_key), db: Session = Depends(get_db
         ).count()
         
         response_data["messages_used_today"] = messages_today
-        response_data["messages_remaining"] = str(10 - messages_today)
+        response_data["messages_remaining"] = str(max(0, 10 - messages_today))
+        
+        if user.trial_end_date:
+            response_data["trial_end_date"] = user.trial_end_date.isoformat()
+            days_left = (user.trial_end_date - datetime.utcnow()).days
+            days_remaining = max(0, days_left)
+            response_data["days_until_expiry"] = days_remaining
+            response_data["days_remaining"] = days_remaining
+            
+            if days_remaining == 0 and datetime.utcnow() > user.trial_end_date:
+                user.tier = "expired"
+                user.status = "expired"
+                db.commit()
+                response_data["tier"] = "expired"
         
         if user.trial_end_date:
             response_data["trial_end_date"] = user.trial_end_date.isoformat()
@@ -530,6 +558,44 @@ def admin_verify(request: AdminVerifyRequest):
             message="Invalid admin key"
         )
 
+class AdminHookRequest(BaseModel):
+    action: str
+    payload: dict
+    timestamp: str = None
+
+@app.post("/api/admin/hook")
+def admin_hook(
+    request: AdminHookRequest,
+    user: User = Depends(verify_api_key),
+    db: Session = Depends(get_db)
+):
+    import json
+    from pathlib import Path
+    
+    log_entry = {
+        "user_id": user.id,
+        "email": user.email,
+        "action": request.action,
+        "payload": request.payload,
+        "timestamp": request.timestamp or datetime.utcnow().isoformat()
+    }
+    
+    log_path = Path(__file__).parent.parent / "admin_bot_log.json"
+    
+    logs = []
+    if log_path.exists():
+        with open(log_path, "r") as f:
+            try:
+                logs = json.load(f)
+            except:
+                logs = []
+    
+    logs.append(log_entry)
+    
+    with open(log_path, "w") as f:
+        json.dump(logs, f, indent=2)
+    
+    return {"success": True, "action": request.action}
 @app.get("/api/admin/users")
 def admin_list_users(
     admin_key: str = Header(None),
