@@ -204,7 +204,7 @@ def startup_event():
 
 @app.get("/")
 def root():
-    return {
+     return FileResponse("enhanced_interface.html")
         "service": "Sovereignty by Design",
         "status": "operational",
         "version": "1.0.0"
