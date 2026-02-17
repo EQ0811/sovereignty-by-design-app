@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Sovereignty by Design</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; }
+        h1 { color: #d4af37; }
+        input, button { padding: 12px; font-size: 14px; margin: 5px; border-radius: 6px; border: 1px solid #ccc; }
+        button { background: #d4af37; color: black; font-weight: bold; cursor: pointer; border: none; }
+        button:hover { background: #c5a028; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #d4af37; color: black; }
+        .upgrade-btn { background: #10b981; padding: 8px 16px; }
+        .error { color: red; padding: 10px; background: #ffe6e6; border-radius: 6px; margin: 10px 0; }
+        .success { color: green; padding: 10px; background: #e6ffe6; border-radius: 6px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard - Sovereignty by Design</h1>
+        
+        <div id="login-section">
+            <h3>Enter Admin Key:</h3>
+            <input type="password" id="admin-key-input" placeholder="Admin Key">
+            <button onclick="login()">Login</button>
+            <div id="message"></div>
+        </div>
+
+        <div id="dashboard-section" style="display: none;">
+            <h3>User Management</h3>
+            <button onclick="loadUsers()">Refresh Users</button>
+            <div id="users-container"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+        let adminKey = '';
+
+        async function login() {
+            const key = document.getElementById('admin-key-input').value.trim();
+            if (!key) {
+                showMessage('Please enter admin key', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ admin_key: key })
+                });
+
+                if (response.ok) {
+                    adminKey = key;
+                    document.getElementById('login-section').style.display = 'none';
+                    document.getElementById('dashboard-section').style.display = 'block';
+                    loadUsers();
+                } else {
+                    showMessage('Invalid admin key', 'error');
+                }
+            } catch (error) {
+                showMessage('Connection error', 'error');
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/users`, {
+                    headers: { 'admin-key': adminKey }
+                });
+
+                const data = await response.json();
+                displayUsers(data);
+            } catch (error) {
+                showMessage('Error loading users', 'error');
+            }
+        }
+
+        function displayUsers(users) {
+            const container = document.getElementById('users-container');
+            if (!users || users.length === 0) {
+                container.innerHTML = '<p>No users found</p>';
+                return;
+            }
+
+            let html = '<table><tr><th>ID</th><th>Email</th><th>Tier</th><th>Status</th><th>Messages Today</th><th>Trial End</th><th>Actions</th></tr>';
+            
+            users.forEach(user => {
+                html += `<tr>
+                    <td>${user.id}</td>
+                    <td>${user.email}</td>
+                    <td>${user.tier.toUpperCase()}</td>
+                    <td>${user.status}</td>
+                    <td>${user.messages_today}</td>
+                    <td>${user.trial_end_date ? new Date(user.trial_end_date).toLocaleDateString() : 'N/A'}</td>
+                    <td>${user.tier === 'trial' ? `<button class="upgrade-btn" onclick="upgradeUser(${user.id})">Upgrade to Paid</button>` : 'Paid'}</td>
+                </tr>`;
+            });
+            
+            html += '</table>';
+            container.innerHTML = html;
+        }
+
+        async function upgradeUser(userId) {
+            if (!confirm('Upgrade this user to paid (unlimited)?')) return;
+
+            try {
+                const response = await fetch(`${API_BASE}/api/admin/upgrade`, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'admin-key': adminKey 
+                    },
+                    body: JSON.stringify({ user_id: userId })
+                });
+
+                if (response.ok) {
+                    showMessage('User upgraded successfully!', 'success');
+                    loadUsers();
+                } else {
+                    showMessage('Error upgrading user', 'error');
+                }
+            } catch (error) {
+                showMessage('Connection error', 'error');
+            }
+        }
+
+        function showMessage(msg, type) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.className = type;
+            msgDiv.textContent = msg;
+            setTimeout(() => msgDiv.textContent = '', 3000);
+        }
+    </script>
+</body>
+</html>
+
