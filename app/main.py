@@ -202,13 +202,12 @@ def startup_event():
 # PUBLIC ENDPOINTS
 # ═══════════════════════════════════════════════════════════════
 
-@app.get("/")
+from fastapi.responses import FileResponse
+
+@app.get("/", include_in_schema=False)
 def root():
-     return FileResponse("enhanced_interface.html")
-        "service": "Sovereignty by Design",
-        "status": "operational",
-        "version": "1.0.0"
-    }
+    return FileResponse("enhanced_interface.html")
+
 
 @app.get("/health")
 def health_check():
